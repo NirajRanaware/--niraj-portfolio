@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Production build & TypeScript caches
+dist/
+*.tsbuildinfo
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Original source/export assets (kept locally untouched, not pushed)
+image/
+stitch_futuristic_developer_portfolio/
+src/assets/*.png
