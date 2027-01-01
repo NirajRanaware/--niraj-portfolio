@@ -28,6 +28,20 @@ export const CREDENTIALS_DATA: CredentialsData = {
       imageAspectRatio: '1600 / 1154',
       imageAvailable: true,
     },
+    {
+      id: 'promptwars-abc-nmiet',
+      code: 'CERT // 03',
+      title: 'PromptWars x ABC NMIET',
+      issuer: 'Google for Developers • ABC NMIET',
+      date: '8 December 2026',
+      recognition: 'Certificate of Appreciation',
+      location: 'NMIET, Pune',
+      description:
+        'Appreciation for project submission, creativity and effort in developing a solution for a campus challenge.',
+      imagePath: '/assets/certificates/promptwars-certificate.webp',
+      imageAspectRatio: '1200 / 900',
+      imageAvailable: true,
+    },
   ],
   competitions: [
     {

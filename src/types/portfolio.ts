@@ -129,6 +129,8 @@ export interface CertificateItem {
   issuer: string;
   date: string;
   recognition: string;
+  location?: string;
+  description?: string;
   /** Optional local image path under public/assets/certificates/ (only rendered when available). */
   imagePath?: string;
   imageAspectRatio?: string;

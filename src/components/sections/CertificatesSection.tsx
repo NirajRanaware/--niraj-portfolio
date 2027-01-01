@@ -61,7 +61,7 @@ export function CertificatesSection() {
       />
 
       {/* Certificates Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-6 items-stretch">
         {CREDENTIALS_DATA.certificates.map((cert) => (
           <article
             key={cert.id}
@@ -88,24 +88,32 @@ export function CertificatesSection() {
               </button>
             ) : null}
 
-            <div className="p-5 md:p-6 flex flex-col gap-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 font-label text-label-sm text-primary uppercase">
-                  <Icon name="award" className="w-4 h-4 shrink-0" />
-                  <span>{cert.code}</span>
-                </span>
-                <span className="font-label text-label-sm text-on-surface-variant uppercase tabular-nums">
-                  {cert.date}
-                </span>
-              </div>
+            <div className="p-5 md:p-6 flex-1 flex flex-col justify-between gap-3">
+              <div className="flex flex-col gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 font-label text-label-sm text-primary uppercase">
+                    <Icon name="award" className="w-4 h-4 shrink-0" />
+                    <span>{cert.code}</span>
+                  </span>
+                  <span className="font-label text-label-sm text-on-surface-variant uppercase tabular-nums">
+                    {cert.date}
+                  </span>
+                </div>
 
-              <div className="flex flex-col gap-1">
-                <h3 className="font-title text-title-md md:text-title-lg text-on-surface">
-                  {cert.title}
-                </h3>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  {cert.issuer}
-                </p>
+                <div className="flex flex-col gap-1">
+                  <h3 className="font-title text-title-md md:text-title-lg text-on-surface">
+                    {cert.title}
+                  </h3>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    {cert.issuer}
+                    {cert.location ? ` • ${cert.location}` : ''}
+                  </p>
+                  {cert.description ? (
+                    <p className="font-body text-body-sm text-on-surface-variant pt-1">
+                      {cert.description}
+                    </p>
+                  ) : null}
+                </div>
               </div>
 
               <div className="pt-2 border-t border-outline/60 flex flex-wrap items-center justify-between gap-2">
@@ -214,8 +222,14 @@ export function CertificatesSection() {
                     {activeCert.title}
                   </h3>
                   <span className="font-body text-body-sm text-on-surface-variant">
-                    {activeCert.issuer} — {activeCert.recognition}
+                    {activeCert.issuer}
+                    {activeCert.location ? ` • ${activeCert.location}` : ''} — {activeCert.recognition}
                   </span>
+                  {activeCert.description ? (
+                    <p className="font-body text-body-sm text-on-surface-variant">
+                      {activeCert.description}
+                    </p>
+                  ) : null}
                 </div>
                 <button
                   ref={closeButtonRef}
